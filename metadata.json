@@ -1,0 +1,6 @@
+{
+  "name": "Lakshya Digital Studio",
+  "description": "Personal digital agency by Lakshya Malik — Website development, creative video and photo editing, AI-powered solutions, and interactive game experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
