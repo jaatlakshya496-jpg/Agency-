@@ -12,14 +12,14 @@ export function Footer({ settings }: FooterProps) {
   return (
     <footer className="border-t border-white/[0.08] bg-[#050811] text-slate-300">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div className="md:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <Link to="/" className="font-display text-lg font-semibold text-white tracking-tight inline-block">
               {settings.agencyName}
             </Link>
             <p className="text-sm text-slate-400 max-w-md leading-relaxed">
               {settings.tagline} Website development, creative video and photo editing, AI-powered
-              solutions, and interactive game experiences crafted by {settings.founderName}.
+              solutions, and interactive game experiences crafted by {settings.founderName} in Kaithal, Haryana.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
@@ -40,12 +40,42 @@ export function Footer({ settings }: FooterProps) {
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-sm font-semibold text-white">Services</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link to="/services/website-development" className="text-slate-400 hover:text-white transition-colors">
+                  Website Development
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/video-photo-editing" className="text-slate-400 hover:text-white transition-colors">
+                  Video & Photo Editing
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/ai-solutions" className="text-slate-400 hover:text-white transition-colors">
+                  AI Solutions
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/game-development" className="text-slate-400 hover:text-white transition-colors">
+                  Game Development
+                </Link>
+              </li>
+              <li className="pt-1">
+                <Link to="/services" className="text-blue-400 hover:text-blue-300 text-xs font-medium transition-colors">
+                  All Services Overview →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2 space-y-3">
             <h3 className="text-sm font-semibold text-white">Navigation</h3>
             <ul className="space-y-2 text-sm">
               <li><Link to="/" className="text-slate-400 hover:text-white transition-colors">Home</Link></li>
               <li><Link to="/about" className="text-slate-400 hover:text-white transition-colors">About Me</Link></li>
-              <li><Link to="/services" className="text-slate-400 hover:text-white transition-colors">Services</Link></li>
               <li><Link to="/portfolio" className="text-slate-400 hover:text-white transition-colors">Portfolio</Link></li>
               <li><Link to="/process" className="text-slate-400 hover:text-white transition-colors">My Process</Link></li>
               <li><Link to="/contact" className="text-slate-400 hover:text-white transition-colors">Contact</Link></li>
@@ -53,7 +83,7 @@ export function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          <div className="space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <h3 className="text-sm font-semibold text-white">Connect</h3>
             <ul className="space-y-2 text-sm">
               {settings.socialLinks.map((link) => (

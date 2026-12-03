@@ -1,5 +1,6 @@
 import { Mail, Phone, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { InquiryForm } from '../components/InquiryForm';
+import { SeoHead } from '../components/SeoHead';
 import { Link } from '../lib/router';
 import type { SiteSettings } from '../types';
 
@@ -8,16 +9,25 @@ export function ContactPage({ settings }: { settings: SiteSettings }) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <SeoHead
+        title="Contact Lakshya Digital Studio | Get a Free Quote"
+        description="Tell us about your project and get a free quote. Call or WhatsApp +91 96717 72205 or email. Based in Kaithal, Haryana, working with clients across India."
+        canonicalPath="/contact"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Contact' },
+        ]}
+      />
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 space-y-8">
           <div className="space-y-3">
             <p className="text-sm font-medium text-blue-400">Contact</p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-              Let's discuss your idea
+              Contact us for a free quote
             </h1>
             <p className="text-base text-slate-300 leading-relaxed">
-              Reach out directly by phone or email, or submit your project brief using the inquiry
-              form.
+              Tell us about your project and get a free quote. Call or WhatsApp +91 96717 72205 or email. Based in Kaithal, Haryana, working with clients across India.
             </p>
           </div>
 

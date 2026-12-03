@@ -1,29 +1,308 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en-IN" class="dark scroll-smooth">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lakshya Digital Studio — Build. Create. Innovate.</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lakshya Digital Studio | Web, AI &amp; Video Agency in Kaithal</title>
     <meta
       name="description"
-      content="Personal digital agency by Lakshya Malik — Website development, creative video and photo editing, AI-powered solutions, and interactive game experiences."
+      content="Lakshya Digital Studio builds fast websites, AI-powered tools, video and photo edits and interactive games for businesses in Kaithal, Haryana and across India."
     />
-    <meta property="og:title" content="Lakshya Digital Studio — Build. Create. Innovate." />
+    <link rel="canonical" href="https://lakshya-agency.vercel.app/" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="Lakshya Malik" />
+    <meta name="theme-color" content="#060914" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lakshya Digital Studio" />
+    <meta property="og:title" content="Lakshya Digital Studio | Web, AI &amp; Video Agency in Kaithal" />
     <meta
       property="og:description"
-      content="Personal digital agency by Lakshya Malik — Website development, creative video and photo editing, AI-powered solutions, and interactive game experiences."
+      content="Fast websites, AI-powered tools, video and photo edits and interactive games for businesses in Kaithal, Haryana and across India."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lakshya-agency.vercel.app/" />
+    <meta property="og:image" content="https://lakshya-agency.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lakshya Digital Studio: Build. Create. Innovate." />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lakshya Digital Studio | Web, AI &amp; Video Agency in Kaithal" />
+    <meta
+      name="twitter:description"
+      content="Fast websites, AI-powered tools, video and photo edits and interactive games for businesses in Kaithal, Haryana and across India."
+    />
+    <meta name="twitter:image" content="https://lakshya-agency.vercel.app/og-image.png" />
+    <meta name="twitter:creator" content="@lakshya____malik" />
+
+    <!-- Icons and Web Manifest -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Search Engine Verification Placeholders -->
+    <!-- <meta name="google-site-verification" content="TODO" /> -->
+    <!-- <meta name="msvalidate.01" content="TODO" /> -->
+
+    <!-- Performance & Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD) for Business, Website, Person, and FAQs -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://lakshya-agency.vercel.app/#website",
+          "url": "https://lakshya-agency.vercel.app/",
+          "name": "Lakshya Digital Studio",
+          "inLanguage": "en-IN",
+          "publisher": { "@id": "https://lakshya-agency.vercel.app/#business" }
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://lakshya-agency.vercel.app/#business",
+          "name": "Lakshya Digital Studio",
+          "alternateName": "Lakshya Digital Studio, Kaithal",
+          "url": "https://lakshya-agency.vercel.app/",
+          "logo": "https://lakshya-agency.vercel.app/logo.png",
+          "image": "https://lakshya-agency.vercel.app/og-image.png",
+          "description": "Digital studio in Kaithal, Haryana offering website development, video and photo editing, AI-powered solutions and interactive game development for businesses across India.",
+          "telephone": "+919671772205",
+          "email": "jaatlakshya496@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Barta",
+            "addressLocality": "Kaithal",
+            "addressRegion": "Haryana",
+            "addressCountry": "IN"
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Kaithal" },
+            { "@type": "State", "name": "Haryana" },
+            { "@type": "Country", "name": "India" }
+          ],
+          "founder": { "@id": "https://lakshya-agency.vercel.app/#founder" },
+          "sameAs": [
+            "https://www.instagram.com/lakshya____malik",
+            "https://www.linkedin.com/in/lakshya-barta-a92b1941a",
+            "https://github.com/jaatlakshya496-jpg",
+            "https://lm-protfolio.vercel.app"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Website development",
+                  "url": "https://lakshya-agency.vercel.app/services/website-development",
+                  "description": "Fast, mobile-friendly, SEO-ready websites for businesses."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Video and photo editing",
+                  "url": "https://lakshya-agency.vercel.app/services/video-photo-editing",
+                  "description": "Video editing for YouTube, reels and ads, and product photo retouching."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "AI solutions",
+                  "url": "https://lakshya-agency.vercel.app/services/ai-solutions",
+                  "description": "Chatbots, content workflows and automation for small businesses."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Game development",
+                  "url": "https://lakshya-agency.vercel.app/services/game-development",
+                  "description": "Interactive browser games for brands and campaigns."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://lakshya-agency.vercel.app/#founder",
+          "name": "Lakshya Malik",
+          "jobTitle": "Digital Marketer, Graphic Designer and AI Web Developer",
+          "url": "https://lm-protfolio.vercel.app",
+          "worksFor": { "@id": "https://lakshya-agency.vercel.app/#business" },
+          "sameAs": [
+            "https://www.instagram.com/lakshya____malik",
+            "https://www.linkedin.com/in/lakshya-barta-a92b1941a",
+            "https://github.com/jaatlakshya496-jpg"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://lakshya-agency.vercel.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What services does Lakshya Digital Studio offer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We offer website development, video and photo editing, AI-powered solutions for small businesses, and interactive browser game development."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work with clients outside Kaithal?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We are based in Kaithal, Haryana, and work with clients across India remotely through calls, WhatsApp and email."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does it take to build a website?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A simple business website can be ready in about one to two weeks. Larger sites with custom features take longer. You get a clear timeline after we discuss your project."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will my website be mobile-friendly and SEO-ready?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every site is responsive, fast, and set up with proper titles, descriptions, structured data and a sitemap so search engines can understand it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I get a quote?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Call or WhatsApp +91 96717 72205, email jaatlakshya496@gmail.com, or use the contact form. Tell us about your project and we will reply with a free quote."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you edit videos for YouTube and Instagram reels?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We edit YouTube videos, reels and ads, including cuts, captions, colour correction and sound clean-up, and we retouch product and portrait photos."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body class="bg-[#060914] text-slate-100 antialiased selection:bg-blue-600/30 selection:text-white">
-    <div id="root"></div>
+    <!-- Initial static semantic HTML for search engine crawlers and AI indexing before hydration -->
+    <div id="root">
+      <header>
+        <p><strong>Lakshya Digital Studio</strong> &middot; Build. Create. Innovate.</p>
+        <nav aria-label="Main navigation">
+          <a href="/">Home</a> |
+          <a href="/about">About Me</a> |
+          <a href="/services/website-development">Website Development</a> |
+          <a href="/services/video-photo-editing">Video and Photo Editing</a> |
+          <a href="/services/ai-solutions">AI Solutions</a> |
+          <a href="/services/game-development">Game Development</a> |
+          <a href="/portfolio">Portfolio</a> |
+          <a href="/contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <h1>Websites, AI tools and creative content that grow your business</h1>
+        <p>
+          Lakshya Digital Studio is a digital agency in Kaithal, Haryana. We build fast websites,
+          practical AI solutions, video and photo edits, and interactive games for local businesses
+          and creators across India. Tell us what you need, and we will build it clean, quick and
+          ready to be found on Google.
+        </p>
+
+        <section>
+          <h2>What we do</h2>
+          <ul>
+            <li>
+              <strong><a href="/services/website-development">Website development</a>:</strong>
+              Fast, mobile-friendly websites that are ready for search engines from day one.
+            </li>
+            <li>
+              <strong><a href="/services/video-photo-editing">Video and photo editing</a>:</strong>
+              Clean edits for YouTube, reels, ads and product photos.
+            </li>
+            <li>
+              <strong><a href="/services/ai-solutions">AI solutions</a>:</strong>
+              Chatbots, content workflows and automation that save your team hours.
+            </li>
+            <li>
+              <strong><a href="/services/game-development">Game development</a>:</strong>
+              Playable browser games for brands, events and campaigns.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Why work with us</h2>
+          <ul>
+            <li>Based in Kaithal, working with clients across India</li>
+            <li>Direct contact with the person building your project</li>
+            <li>Fast delivery with clear communication on WhatsApp</li>
+            <li>Everything built mobile-first and SEO-ready</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Frequently asked questions</h2>
+          <dl>
+            <dt>What services does Lakshya Digital Studio offer?</dt>
+            <dd>We offer website development, video and photo editing, AI-powered solutions for small businesses, and interactive browser game development.</dd>
+            <dt>Do you work with clients outside Kaithal?</dt>
+            <dd>Yes. We are based in Kaithal, Haryana, and work with clients across India remotely through calls, WhatsApp and email.</dd>
+            <dt>How long does it take to build a website?</dt>
+            <dd>A simple business website can be ready in about one to two weeks. Larger sites with custom features take longer. You get a clear timeline after we discuss your project.</dd>
+            <dt>Will my website be mobile-friendly and SEO-ready?</dt>
+            <dd>Yes. Every site is responsive, fast, and set up with proper titles, descriptions, structured data and a sitemap so search engines can understand it.</dd>
+            <dt>How do I get a quote?</dt>
+            <dd>Call or WhatsApp +91 96717 72205, email jaatlakshya496@gmail.com, or use the contact form. Tell us about your project and we will reply with a free quote.</dd>
+            <dt>Can you edit videos for YouTube and Instagram reels?</dt>
+            <dd>Yes. We edit YouTube videos, reels and ads, including cuts, captions, colour correction and sound clean-up, and we retouch product and portrait photos.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Contact Lakshya Digital Studio</h2>
+          <p>
+            Call or WhatsApp: <a href="tel:+919671772205">+91 96717 72205</a> &middot;
+            WhatsApp: <a href="https://wa.me/919671772205">Chat on WhatsApp</a> &middot;
+            Email: <a href="mailto:jaatlakshya496@gmail.com">jaatlakshya496@gmail.com</a> &middot;
+            Location: Barta, Kaithal, Haryana, India.
+          </p>
+        </section>
+      </main>
+    </div>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

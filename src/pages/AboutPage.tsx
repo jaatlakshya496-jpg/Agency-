@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
 import { SafeImage } from '../components/SafeImage';
 import { Link } from '../lib/router';
 import type { SiteSettings } from '../types';
@@ -21,6 +22,16 @@ export function AboutPage({ settings }: { settings: SiteSettings }) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-16">
+      <SeoHead
+        title="About Lakshya Malik | Digital Studio in Kaithal, Haryana"
+        description="Meet Lakshya Malik, a digital marketer, graphic designer and AI web developer from Barta, Kaithal, building websites and creative work for local businesses."
+        canonicalPath="/about"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'About' },
+        ]}
+      />
+
       <div className="max-w-3xl space-y-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -29,12 +40,12 @@ export function AboutPage({ settings }: { settings: SiteSettings }) {
           className="space-y-6"
         >
           <div className="space-y-2">
-            <p className="text-sm font-medium text-blue-400">About Me</p>
+            <p className="text-sm font-medium text-blue-400">About the Founder</p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-              {settings.founderName}
+              About Lakshya Digital Studio
             </h1>
             <p className="text-sm text-slate-400">
-              Founder, {settings.agencyName} · {settings.tagline}
+              {settings.founderName} &middot; Founder &amp; Digital Developer &middot; Barta, Kaithal, Haryana
             </p>
           </div>
 

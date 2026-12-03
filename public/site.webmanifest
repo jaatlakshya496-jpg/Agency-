@@ -1,0 +1,16 @@
+{
+  "name": "Lakshya Digital Studio",
+  "short_name": "Lakshya Studio",
+  "description": "Fast websites, AI-powered tools, video and photo edits and interactive games for businesses in Kaithal, Haryana and across India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060914",
+  "theme_color": "#060914",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

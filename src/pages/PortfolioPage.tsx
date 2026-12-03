@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, Code2 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { ProjectModal } from '../components/ProjectModal';
+import { SeoHead } from '../components/SeoHead';
 import { Link } from '../lib/router';
 import type { ProjectItem } from '../types';
 
@@ -17,14 +18,25 @@ export function PortfolioPage({ projects }: { projects: ProjectItem[] }) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
+      <SeoHead
+        title="Portfolio | Websites, Apps & Games by Lakshya Digital Studio"
+        description="See live websites, web apps and tools built by Lakshya Digital Studio for local businesses, consultancies and e-commerce brands."
+        canonicalPath="/portfolio"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Portfolio' },
+        ]}
+      />
+
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">
           <p className="text-sm font-medium text-blue-400">Portfolio</p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Live Projects
+            Our work: live websites, apps and tools
           </h1>
           <p className="text-base text-slate-300 leading-relaxed">
-            Explore deployed websites and digital projects crafted by Lakshya Digital Studio.
+            See live websites, web apps and tools built by Lakshya Digital Studio for local businesses,
+            consultancies and e-commerce brands.
           </p>
         </div>
 

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from '../lib/router';
+import { SeoHead } from '../components/SeoHead';
 
 const TIMELINE = [
   {
@@ -43,17 +44,27 @@ const TIMELINE = [
 
 export function ProcessPage() {
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-14">
-      <div className="max-w-2xl space-y-4">
-        <p className="text-sm font-medium text-blue-400">My Process</p>
-        <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          How we take an idea to launch
-        </h1>
-        <p className="text-base text-slate-300 leading-relaxed">
-          A clear six-step workflow designed to keep expectations aligned at every stage. Project
-          scope, pricing, timeline, and payment terms are agreed before work begins.
-        </p>
-      </div>
+    <>
+      <SeoHead
+        title="Our Process | How We Build Websites & AI Tools | Lakshya Digital Studio"
+        description="Learn how Lakshya Digital Studio delivers projects in 6 transparent steps: inquiry, requirements, scope & quote, design, testing, and final launch."
+        canonicalPath="/process"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Process', path: '/process' },
+        ]}
+      />
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-14">
+        <div className="max-w-2xl space-y-4">
+          <p className="text-sm font-medium text-blue-400">My Process</p>
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+            How we take an idea to launch
+          </h1>
+          <p className="text-base text-slate-300 leading-relaxed">
+            A clear six-step workflow designed to keep expectations aligned at every stage. Project
+            scope, pricing, timeline, and payment terms are agreed before work begins.
+          </p>
+        </div>
 
       {/* Visual Timeline */}
       <div className="relative space-y-6">
@@ -113,5 +124,6 @@ export function ProcessPage() {
         </Link>
       </div>
     </div>
+    </>
   );
 }

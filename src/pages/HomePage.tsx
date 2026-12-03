@@ -14,6 +14,7 @@ import { SafeImage } from '../components/SafeImage';
 import { AiFaceAvatar } from '../components/AiFaceAvatar';
 import { InquiryForm } from '../components/InquiryForm';
 import { ProjectModal } from '../components/ProjectModal';
+import { SeoHead } from '../components/SeoHead';
 import type { ProjectItem, ServiceItem, SiteSettings } from '../types';
 
 interface HomePageProps {
@@ -59,24 +60,51 @@ const PROCESS_STEPS = [
 
 const WHY_POINTS = [
   {
-    title: 'Direct Founder Execution',
+    title: 'Based in Kaithal, working across India',
     detail:
-      'You work directly with Lakshya Malik from first discovery call through final launch, keeping communication fast and clear.',
+      'Rooted in Barta, Kaithal, Haryana — delivering fast websites and creative media for businesses across India.',
   },
   {
-    title: 'Multi-Discipline Craft',
+    title: 'Direct contact with your builder',
     detail:
-      'Web engineering, video and photo editing, AI workflows, and interactive 2D experiences handled cohesively under one studio.',
+      'Direct contact with Lakshya Malik from discovery through launch, keeping communication clear and fast.',
   },
   {
-    title: 'Built for Real Usability',
+    title: 'Fast delivery on WhatsApp',
     detail:
-      'Every interface is structured mobile-first with clean typography, fast loading, and intuitive user flows.',
+      'Quick delivery with transparent, constant updates and feedback rounds directly on WhatsApp and phone calls.',
   },
   {
-    title: 'Clear Terms Before Kickoff',
+    title: 'Mobile-first & SEO-ready',
     detail:
-      'Project scope, pricing, timeline, and payment terms are reviewed and agreed upfront with zero hidden surprises.',
+      'Every interface is structured mobile-first with structured data, fast loading times, and search-ready markup.',
+  },
+];
+
+const HOME_FAQS = [
+  {
+    q: 'What services does Lakshya Digital Studio offer?',
+    a: 'We offer website development, video and photo editing, AI-powered solutions for small businesses, and interactive browser game development.',
+  },
+  {
+    q: 'Do you work with clients outside Kaithal?',
+    a: 'Yes. We are based in Kaithal, Haryana, and work with clients across India remotely through calls, WhatsApp and email.',
+  },
+  {
+    q: 'How long does it take to build a website?',
+    a: 'A simple business website can be ready in about one to two weeks. Larger sites with custom features take longer. You get a clear timeline after we discuss your project.',
+  },
+  {
+    q: 'Will my website be mobile-friendly and SEO-ready?',
+    a: 'Yes. Every site is responsive, fast, and set up with proper titles, descriptions, structured data and a sitemap so search engines can understand it.',
+  },
+  {
+    q: 'How do I get a quote?',
+    a: 'Call or WhatsApp +91 96717 72205, email jaatlakshya496@gmail.com, or use the contact form. Tell us about your project and we will reply with a free quote.',
+  },
+  {
+    q: 'Can you edit videos for YouTube and Instagram reels?',
+    a: 'Yes. We edit YouTube videos, reels and ads, including cuts, captions, colour correction and sound clean-up, and we retouch product and portrait photos.',
   },
 ];
 
@@ -100,6 +128,13 @@ export function HomePage({
         className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full bg-gradient-to-r from-blue-600/15 via-violet-600/15 to-blue-500/10 blur-3xl animate-ambient-drift"
       />
 
+      {/* SEO Head for Home */}
+      <SeoHead
+        title="Lakshya Digital Studio | Web, AI & Video Agency in Kaithal"
+        description="Lakshya Digital Studio builds fast websites, AI-powered tools, video and photo edits and interactive games for businesses in Kaithal, Haryana and across India."
+        canonicalPath="/"
+      />
+
       {/* 1. HERO SECTION */}
       <section className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-20 lg:pb-24">
         <div className="max-w-3xl space-y-6">
@@ -116,19 +151,21 @@ export function HomePage({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08]"
+            className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.1]"
           >
-            Build Your Digital Future.
+            Websites, AI tools and creative content that grow your business
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed"
+            className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed"
           >
-            Websites, creative editing, AI solutions, and interactive experiences — crafted to bring
-            your ideas to life.
+            Lakshya Digital Studio is a digital agency in Kaithal, Haryana. We build fast websites,
+            practical AI solutions, video and photo edits, and interactive games for local businesses
+            and creators across India. Tell us what you need, and we will build it clean, quick and
+            ready to be found on Google.
           </motion.p>
 
           <motion.div
@@ -206,7 +243,7 @@ export function HomePage({
           <div className="space-y-2 max-w-xl">
             <p className="text-sm font-medium text-blue-400">Capabilities</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
-              Digital services built around your goals
+              What we do
             </h2>
           </div>
           <Link
@@ -219,57 +256,72 @@ export function HomePage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((service, idx) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.35, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-2xl bg-[#0C1224] border border-white/[0.08] hover:border-blue-500/40 p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3 text-xs text-slate-400">
-                  <span className="font-mono-tabular text-blue-400">
-                    {String(idx + 1).padStart(2, '0')}.
-                  </span>
-                  <span>{service.pricingLabel}</span>
+          {services.map((service, idx) => {
+            const serviceSlug = service.slug || (
+              service.title.toLowerCase().includes('website')
+                ? 'website-development'
+                : service.title.toLowerCase().includes('video')
+                  ? 'video-photo-editing'
+                  : service.title.toLowerCase().includes('ai')
+                    ? 'ai-solutions'
+                    : 'game-development'
+            );
+            return (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.35, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-2xl bg-[#0C1224] border border-white/[0.08] hover:border-blue-500/40 p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3 text-xs text-slate-400">
+                    <span className="font-mono-tabular text-blue-400">
+                      {String(idx + 1).padStart(2, '0')}.
+                    </span>
+                    <span>{service.pricingLabel}</span>
+                  </div>
+                  <h3 className="font-display text-xl font-semibold text-white">
+                    <Link to={`/services/${serviceSlug}`} className="hover:text-blue-400 transition-colors">
+                      {service.title}
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">{service.summary}</p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-1 text-xs text-slate-400">
+                    {service.deliverables.slice(0, 6).map((item) => (
+                      <li key={item} className="flex items-center gap-2">
+                        <Check className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="font-display text-xl font-semibold text-white">{service.title}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{service.summary}</p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-1 text-xs text-slate-400">
-                  {service.deliverables.slice(0, 6).map((item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
 
-              <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-4">
-                <Link
-                  to={`/start-project?service=${encodeURIComponent(
-                    service.title.includes('Video')
-                      ? 'Video Editing'
-                      : service.title.includes('AI')
-                        ? 'AI Solution'
-                        : service.title
-                  )}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
-                >
-                  <span>Request a Quote</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/services"
-                  className="text-xs text-slate-400 hover:text-white transition-colors"
-                >
-                  Details
-                </Link>
-              </div>
-            </motion.div>
-          ))}
+                <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-4">
+                  <Link
+                    to={`/start-project?service=${encodeURIComponent(
+                      service.title.includes('Video')
+                        ? 'Video Editing'
+                        : service.title.includes('AI')
+                          ? 'AI Solution'
+                          : service.title
+                    )}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+                  >
+                    <span>Request a Quote</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to={`/services/${serviceSlug}`}
+                    className="text-xs text-slate-400 hover:text-white transition-colors"
+                  >
+                    Service Details &rarr;
+                  </Link>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
@@ -280,7 +332,7 @@ export function HomePage({
             <div className="space-y-2 max-w-xl">
               <p className="text-sm font-medium text-blue-400">Portfolio</p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
-                Live projects in production
+                Recent work
               </h2>
             </div>
             <Link
@@ -355,7 +407,7 @@ export function HomePage({
         <div className="space-y-2 max-w-xl mb-12">
           <p className="text-sm font-medium text-blue-400">Studio Approach</p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
-            Why work with {settings.agencyName}
+            Why work with us
           </h2>
         </div>
 
@@ -419,6 +471,66 @@ export function HomePage({
                 <p className="text-sm text-slate-300 leading-relaxed">{item.detail}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FREQUENTLY ASKED QUESTIONS */}
+      <section className="border-t border-white/[0.06] bg-[#070B18]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 space-y-10">
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-sm font-medium text-blue-400">Common Questions</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
+              Frequently asked questions
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300">
+              Clear answers about working with Lakshya Digital Studio in Kaithal and across India.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {HOME_FAQS.map((faq, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl bg-[#0C1224] border border-white/[0.08] p-6 space-y-2.5"
+              >
+                <h3 className="font-display text-base font-semibold text-white">{faq.q}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA BLOCK */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
+        <div className="rounded-2xl bg-gradient-to-r from-blue-900/40 via-[#0C1224] to-violet-900/30 border border-blue-500/30 p-8 sm:p-10 space-y-5">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              Ready to start? Call or WhatsApp +91 96717 72205 for a free quote.
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Based in Barta, Kaithal, Haryana — working with creators and businesses across India. Tell us what you need and we will build it clean and quick.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white transition-colors"
+            >
+              <span>Get a free quote</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="https://wa.me/919671772205"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-sm font-medium text-emerald-300 transition-colors"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>WhatsApp us</span>
+            </a>
           </div>
         </div>
       </section>

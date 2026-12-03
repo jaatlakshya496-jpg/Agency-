@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import { Link } from '../lib/router';
+import { SeoHead } from '../components/SeoHead';
 import type { ServiceItem } from '../types';
 
 function mapServiceToProjectType(title: string): string {
@@ -13,19 +14,38 @@ function mapServiceToProjectType(title: string): string {
   return 'Other';
 }
 
+function getServiceDetailUrl(title: string): string {
+  const t = title.toLowerCase();
+  if (t.includes('video') || t.includes('photo')) return '/services/video-photo-editing';
+  if (t.includes('ai')) return '/services/ai-solutions';
+  if (t.includes('game')) return '/services/game-development';
+  if (t.includes('website') || t.includes('web')) return '/services/website-development';
+  return '/services';
+}
+
 export function ServicesPage({ services }: { services: ServiceItem[] }) {
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-14">
-      <div className="max-w-2xl space-y-4">
-        <p className="text-sm font-medium text-blue-400">Services</p>
-        <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          Specialized digital services tailored to your project
-        </h1>
-        <p className="text-base text-slate-300 leading-relaxed">
-          Every project is scoped around your exact objectives. Pricing is provided via custom
-          quotation after reviewing deliverables and timeline.
-        </p>
-      </div>
+    <>
+      <SeoHead
+        title="Services | Website Development, AI & Video Editing Kaithal"
+        description="Explore professional digital services by Lakshya Digital Studio: fast websites, AI solutions, YouTube/reels video editing and interactive browser games."
+        canonicalPath="/services"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]}
+      />
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-14">
+        <div className="max-w-2xl space-y-4">
+          <p className="text-sm font-medium text-blue-400">Services</p>
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+            Specialized digital services tailored to your project
+          </h1>
+          <p className="text-base text-slate-300 leading-relaxed">
+            Every project is scoped around your exact objectives. Pricing is provided via custom
+            quotation after reviewing deliverables and timeline.
+          </p>
+        </div>
 
       <div className="space-y-8">
         {services.map((service, idx) => (
@@ -60,15 +80,21 @@ export function ServicesPage({ services }: { services: ServiceItem[] }) {
                   </div>
                 )}
 
-                <div className="pt-4">
+                <div className="pt-4 flex flex-wrap items-center gap-3">
+                  <Link
+                    to={getServiceDetailUrl(service.title)}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white transition-colors"
+                  >
+                    <span>View Full Service & Deliverables</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                   <Link
                     to={`/start-project?service=${encodeURIComponent(
                       mapServiceToProjectType(service.title)
                     )}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-white/10 hover:border-white/20 bg-white/[0.04] text-sm font-medium text-slate-300 hover:text-white transition-colors"
                   >
-                    <span>Start {service.title} Inquiry</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Request Quote</span>
                   </Link>
                 </div>
               </div>
@@ -92,5 +118,6 @@ export function ServicesPage({ services }: { services: ServiceItem[] }) {
         ))}
       </div>
     </div>
+    </>
   );
 }

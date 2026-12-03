@@ -13,6 +13,7 @@ import { PortfolioPage } from './pages/PortfolioPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
 import { StartProjectPage } from './pages/StartProjectPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { AdminPage } from './pages/AdminPage';
 
 const FALLBACK_BOOTSTRAP: PublicBootstrap = {
@@ -222,6 +223,38 @@ function StudioAppShell() {
         return <AboutPage settings={data.settings} />;
       case '/services':
         return <ServicesPage services={data.services} />;
+      case '/services/website-development':
+        return (
+          <ServiceDetailPage
+            slug="website-development"
+            projects={data.projects}
+            settings={data.settings}
+          />
+        );
+      case '/services/video-photo-editing':
+        return (
+          <ServiceDetailPage
+            slug="video-photo-editing"
+            projects={data.projects}
+            settings={data.settings}
+          />
+        );
+      case '/services/ai-solutions':
+        return (
+          <ServiceDetailPage
+            slug="ai-solutions"
+            projects={data.projects}
+            settings={data.settings}
+          />
+        );
+      case '/services/game-development':
+        return (
+          <ServiceDetailPage
+            slug="game-development"
+            projects={data.projects}
+            settings={data.settings}
+          />
+        );
       case '/portfolio':
         return <PortfolioPage projects={data.projects} />;
       case '/process':
