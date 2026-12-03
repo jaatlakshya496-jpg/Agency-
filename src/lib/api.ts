@@ -10,19 +10,37 @@ import type {
   SiteSettings,
 } from '../types';
 
+const RENDER_BACKEND_URL = 'https://agency-sx9o.onrender.com';
+
 async function requestJson<T>(url: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error((data as { error?: string }).error || `Request failed (${res.status})`);
+  const tryFetch = async (targetUrl: string) => {
+    const res = await fetch(targetUrl, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(options.headers || {}),
+      },
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error(`Non-JSON response received from ${targetUrl}`);
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error((data as { error?: string }).error || `Request failed (${res.status})`);
+    }
+    return data as T;
+  };
+
+  try {
+    return await tryFetch(url);
+  } catch (err) {
+    if (url.startsWith('/api/')) {
+      return await tryFetch(`${RENDER_BACKEND_URL}${url}`);
+    }
+    throw err;
   }
-  return data as T;
 }
 
 function authHeaders(token: string): Record<string, string> {

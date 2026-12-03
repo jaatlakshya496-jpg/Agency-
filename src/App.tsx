@@ -23,13 +23,155 @@ const FALLBACK_BOOTSTRAP: PublicBootstrap = {
     founderIntro:
       "Hi, I'm Lakshya Malik. I'm a creative digital developer and AI enthusiast who helps businesses, creators, and individuals build their digital presence.\n\nI work on website development, video editing, AI-powered solutions, and interactive game experiences.\n\nMy goal is to turn ideas into modern, functional, and visually engaging digital products.",
     contactPhone: '9671772205',
-    contactEmail: 'lakshyabarta7@gmail.com',
-    socialLinks: [],
+    contactEmail: 'jaatlakshya496@gmail.com',
+    socialLinks: [
+      { label: 'Portfolio', url: 'https://lm-protfolio.vercel.app/' },
+      { label: 'Personal Site', url: 'https://lakshya-malik.vercel.app/' },
+    ],
     announcementText: '',
     announcementEnabled: false,
   },
-  services: [],
-  projects: [],
+  services: [
+    {
+      id: 1,
+      title: 'Website Development',
+      slug: 'website-development',
+      summary: 'Fast, responsive websites and web applications built for businesses, schools, and creators.',
+      description:
+        'Custom-crafted websites engineered for clarity, speed, and mobile usability. From institutional portals and business sites to interactive dashboards and personal portfolios, every build is structured cleanly from wireframe to launch.',
+      deliverables: [
+        'Business websites',
+        'Personal portfolios',
+        'Landing pages',
+        'School websites',
+        'Responsive websites',
+        'Web applications',
+        'Dashboard interfaces',
+      ],
+      examples: [
+        'Bal Vikas Public School Website',
+        'Exovisa',
+        'Lakshya Malik Portfolio',
+      ],
+      pricingLabel: 'Request a Quote',
+      sortOrder: 1,
+    },
+    {
+      id: 2,
+      title: 'Video and Photo Editing',
+      slug: 'video-and-photo-editing',
+      summary: 'Retention-focused video edits, cinematic cuts, thumbnails, and social media visuals.',
+      description:
+        'Clean visual storytelling tailored for YouTube creators, brands, and campaigns. Combining tight pacing, color grading, and high-contrast promotional design to keep audiences engaged across horizontal and vertical formats.',
+      deliverables: [
+        'YouTube videos',
+        'Shorts and Reels',
+        'Cinematic editing',
+        'Social media creatives',
+        'Thumbnails',
+        'Posters and promotional graphics',
+      ],
+      examples: ['Creator Video & Thumbnail Packages', 'Promotional Visual Campaigns'],
+      pricingLabel: 'Request a Quote',
+      sortOrder: 2,
+    },
+    {
+      id: 3,
+      title: 'AI Solutions',
+      slug: 'ai-solutions',
+      summary: 'Practical AI chatbots, website assistants, and automated workflows tailored to your workflow.',
+      description:
+        'Thoughtful integration of modern AI capabilities into real websites and daily operations. Focused on helpful, accurate customer assistants, custom AI-powered web tools, and streamlined content or business automation.',
+      deliverables: [
+        'AI chatbot integration',
+        'Website AI assistants',
+        'AI-powered web tools',
+        'AI content workflows',
+        'Business automation',
+        'AI application development',
+      ],
+      examples: ['Website AI Assistants', 'Automated Content & Support Workflows'],
+      pricingLabel: 'Request a Quote',
+      sortOrder: 3,
+    },
+    {
+      id: 4,
+      title: 'Game Development',
+      slug: 'game-development',
+      summary: 'Interactive 2D experiences, browser games, prototypes, and responsive game interfaces.',
+      description:
+        'Playable digital experiences built with tight controls, clear HUD design, and engaging mechanics. Ideal for browser-based interactive campaigns, 2D prototypes, and foundational Android game projects.',
+      deliverables: [
+        'Browser games',
+        '2D game development',
+        'Game UI design',
+        'Interactive experiences',
+        'Game prototypes',
+        'Basic Android game development',
+      ],
+      examples: ['Browser-Based 2D Experiences', 'Interactive Prototypes & Game UI'],
+      pricingLabel: 'Request a Quote',
+      sortOrder: 4,
+    },
+  ],
+  projects: [
+    {
+      id: 1,
+      title: 'Bal Vikas Public School Website',
+      slug: 'bal-vikas-public-school',
+      description:
+        'A responsive school website designed to present academic information, admissions details, notices, and campus updates cleanly for students and parents.',
+      category: 'Websites',
+      thumbnailUrl: '',
+      techStack: ['React', 'Responsive Design', 'Vite'],
+      liveDemoUrl: 'https://bvps-school.vercel.app/',
+      githubUrl: '',
+      featured: true,
+      sortOrder: 1,
+    },
+    {
+      id: 2,
+      title: 'Lakshya Malik Portfolio',
+      slug: 'lakshya-malik-portfolio',
+      description:
+        'Personal developer portfolio showcasing digital craft, creative projects, skills, and direct contact pathways in a clean modern interface.',
+      category: 'Websites',
+      thumbnailUrl: '',
+      techStack: ['Next.js', 'Tailwind CSS', 'Portfolio'],
+      liveDemoUrl: 'https://lm-protfolio.vercel.app/',
+      githubUrl: '',
+      featured: true,
+      sortOrder: 2,
+    },
+    {
+      id: 3,
+      title: 'Exovisa',
+      slug: 'exovisa',
+      description:
+        'Modern web platform crafted for international visa and global mobility services with clear structured flows and responsive navigation.',
+      category: 'Websites',
+      thumbnailUrl: '',
+      techStack: ['Web Platform', 'Modern UI', 'Responsive Design'],
+      liveDemoUrl: 'https://exovisa.vercel.app/',
+      githubUrl: '',
+      featured: true,
+      sortOrder: 3,
+    },
+    {
+      id: 4,
+      title: 'Lakshya Malik Website',
+      slug: 'lakshya-malik-website',
+      description:
+        'Personal web presence presenting digital development services, creative work, and project inquiry channels with responsive design.',
+      category: 'Websites',
+      thumbnailUrl: '',
+      techStack: ['Frontend Architecture', 'Web Development'],
+      liveDemoUrl: 'https://lakshya-malik.vercel.app/',
+      githubUrl: '',
+      featured: true,
+      sortOrder: 4,
+    },
+  ],
   ai: {
     enabled: true,
     assistantName: 'Lakshya AI',
@@ -50,9 +192,11 @@ function StudioAppShell() {
   const loadBootstrap = useCallback(async () => {
     try {
       const res = await publicApi.getBootstrap();
-      setData(res);
+      if (res && res.settings && Array.isArray(res.services) && res.services.length > 0) {
+        setData(res);
+      }
     } catch {
-      // Keep fallback structure so UI remains responsive
+      // Keep rich fallback structure so UI remains responsive and fully populated
     } finally {
       setLoaded(true);
     }
